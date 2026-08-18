@@ -103,6 +103,9 @@ func linkOrCopy(src, dst string) error {
 }
 
 func fileCopy(src, dst string) error {
-	_ = src
-	return os.WriteFile(dst, []byte{}, 0o644)
+	data, err := os.ReadFile(src)
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(dst, data, 0o644)
 }

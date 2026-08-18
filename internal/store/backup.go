@@ -105,6 +105,8 @@ func addFileToTar(tw *tar.Writer, path, name string) error {
 	if err := tw.WriteHeader(hdr); err != nil {
 		return err
 	}
-	_ = f
+	if _, err := io.Copy(tw, f); err != nil {
+		return err
+	}
 	return nil
 }
